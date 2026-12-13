@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+  >
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>New Year</title>
+  <link rel="stylesheet" href="./styles/styles.css">
+  <script src="./scripts/main.js" defer type="module"></script>
+</head>
+<body>
+<div class="modal__menu">
+  <div class="modal__buttons">
+    <div class="modal__button-container">
+      <button
+        class="button__snowfall button" type="button" aria-label="Снегопад" data-js-snowfall-button
+      ></button>
+
+      <div class="button__snowfall-modes">
+        <div class="button__snowfall-modes__container">
+          <button
+            class="button button__snowfall-mode mode__off is-active" type="button"
+            aria-label="Выключить снег" data-js-snowfall-button-mode="off"
+          ></button>
+          <button
+            class="button button__snowfall-mode mode__low" type="button"
+            aria-label="Слабый снег" data-js-snowfall-button-mode="low"
+          ></button>
+          <button
+            class="button button__snowfall-mode mode__medium" type="button"
+            aria-label="Средний снег" data-js-snowfall-button-mode="medium"
+          ></button>
+          <button
+            class="button button__snowfall-mode mode__large" type="button"
+            aria-label="Сильный снег" data-js-snowfall-button-mode="large"
+          ></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal__elements">
+    <div class="modal__snowfall" data-js-snowfall></div>
+    <div id="garland" class="garland_1"></div>
+  </div>
+</div>
+
+<div class="timer__container">
+  <div class="timer__title" data-js-title>До нового года осталось:</div>
+
+  <div class="timer__date">
+    <div class="timer__date-container">
+      <div class="timer__date-value" data-js-timer-value="days">0</div>
+      <div class="timer__date-label" data-js-timer-label="days"></div>
+    </div>
+    <div class="timer__date-container">
+      <div class="timer__date-value" data-js-timer-value="hours">0</div>
+      <div class="timer__date-label" data-js-timer-label="hours"></div>
+    </div>
+    <div class="timer__date-container">
+      <div class="timer__date-value" data-js-timer-value="minutes">0</div>
+      <div class="timer__date-label" data-js-timer-label="minutes"></div>
+    </div>
+    <div class="timer__date-container">
+      <div class="timer__date-value" data-js-timer-value="seconds">0</div>
+      <div class="timer__date-label" data-js-timer-label="seconds"></div>
+    </div>
+  </div>
+</div>
+
+<div class="game__container" data-js-game>
+  <div class="game__container-button">
+    <button class="game__button" type="button" data-js-game-button>Начать игру</button>
+  </div>
+
+  <div class="game__container-interface">
+    <div class="game__countdown" data-js-countdown aria-live="polite"></div>
+
+    <div class="game__count-points">
+      Очки: <span class="game__points" data-js-game-points>0</span>
+    </div>
+
+    <div class="game__play-area" data-js-game-area></div>
+  </div>
+</div>
+</body>
+</html>
