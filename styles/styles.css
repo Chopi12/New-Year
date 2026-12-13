@@ -21,8 +21,8 @@ button {
 
 .modal__buttons {
   position: absolute;
-  left: 16px;
-  top: 32px;
+  left: 36px;
+  top: 36px;
   display: flex;
   column-gap: 12px;
   align-items: center;
@@ -36,7 +36,7 @@ button {
 }
 
 .button__snowfall {
-  width: 24px;
+  width: clamp(36px, 4vw, 56px);
   aspect-ratio: 1;
 
   background: url("../images/red-snowflake.svg") no-repeat center/cover;
@@ -91,6 +91,90 @@ button {
   rotate: -180deg;
 }
 
+.button__tooltip {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 12px);
+  z-index: 1;
+  padding: 6px 12px;
+  font-size: 14px;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: #fff;
+  background-color: rgb(0 0 0 / 0.75);
+  border: 1px solid rgb(156 212 255 / 0.4);
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgb(156 212 255 / 0.35);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-50%);
+  translate: -6px 0;
+  transition: opacity 0.2s ease, translate 0.2s ease, visibility 0.2s;
+}
+
+/* Стрелка, направленная на снежинку */
+.button__tooltip::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -5px;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  border-left: 1px solid rgb(156 212 255 / 0.4);
+  border-bottom: 1px solid rgb(156 212 255 / 0.4);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* Показ по наведению (только на устройствах с мышью) и по фокусу с клавиатуры */
+@media (hover: hover) {
+  .button__snowfall:hover + .button__tooltip {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+  }
+}
+
+.button__snowfall:focus-visible + .button__tooltip {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+}
+
+.modal__button-container.has-hint .button__tooltip {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+}
+
+.modal__button-container.has-hint .button__snowfall {
+  border-radius: 50%;
+  animation: hint-pulse 1.4s ease-out infinite;
+}
+
+@keyframes hint-pulse {
+  0%   { box-shadow: 0 0 0 0 rgb(156 212 255 / 0.7); }
+  100% { box-shadow: 0 0 0 14px rgb(156 212 255 / 0); }
+}
+
+/* На узких экранах подсказка не должна вылезать за край */
+@media (max-width: 568px) {
+  .button__tooltip {
+    max-width: calc(100vw - 88px);
+    white-space: normal;
+  }
+}
+
+/* Когда меню открыто, подсказка не нужна. Правило должно стоять ПОСЛЕ правил показа */
+.modal__button-container.is-open .button__tooltip {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .button__snowfall-mode {
   display: flex;
   justify-content: center;
@@ -99,6 +183,16 @@ button {
 
   background-color: rgb(0 0 0 / 0.1);
   border-radius: 8px;
+}
+
+.button__snowfall-title {
+  padding: 2px 8px 4px;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #fff;
+  opacity: 0.85;
+  user-select: none;
 }
 
 .button__snowfall-mode.is-active {
@@ -192,6 +286,7 @@ button {
   padding: 36px 16px;
   color: #fff;
   text-align: center;
+  margin-top: 50px;
 }
 
 .timer__title {

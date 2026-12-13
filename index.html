@@ -17,11 +17,18 @@
   <div class="modal__buttons">
     <div class="modal__button-container">
       <button
-        class="button__snowfall button" type="button" aria-label="Снегопад" data-js-snowfall-button
+        class="button__snowfall button" type="button" aria-label="Снегопад"
+        aria-describedby="snowfall-tooltip" data-js-snowfall-button
       ></button>
+
+      <span class="button__tooltip" id="snowfall-tooltip" role="tooltip">
+        Выберите густоту снега
+      </span>
 
       <div class="button__snowfall-modes">
         <div class="button__snowfall-modes__container">
+          <div class="button__snowfall-title">Густота снега</div>
+
           <button
             class="button button__snowfall-mode mode__off is-active" type="button"
             aria-label="Выключить снег" data-js-snowfall-button-mode="off"
@@ -81,7 +88,8 @@
     <div class="game__countdown" data-js-countdown aria-live="polite"></div>
 
     <div class="game__count-points">
-      Очки: <span class="game__points" data-js-game-points>0</span>
+      Очки:
+      <span class="game__points" data-js-game-points>0</span>
     </div>
 
     <div class="game__play-area" data-js-game-area></div>
