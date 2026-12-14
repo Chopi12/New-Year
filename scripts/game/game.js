@@ -26,7 +26,7 @@ export class Game {
     giftCount: 12,
     giftSize: { min: 56, max: 150 },
     spawnDelay: { min: 500, max: 1000 },
-    flightDuration: { min: 3500, max: 6000 },
+    flightDuration: { min: 1000, max: 3000 },
   }
 
   buttonLabels = {
